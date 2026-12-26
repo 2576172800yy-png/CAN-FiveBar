@@ -15,5 +15,7 @@ jobs:
           python3 simulation/geometry_demo.py
           python3 simulation/check_assets.py
       - name: Test the early control service offline
+        env:
+          TZ: Asia/Shanghai
         working-directory: prototypes/can-service/can-linux
         run: python3 -B -m unittest discover -s tests

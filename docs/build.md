@@ -42,8 +42,10 @@ make
 
 ```sh
 cd prototypes/can-service/can-linux
-python3 -B -m unittest discover -s tests
+TZ=Asia/Shanghai python3 -B -m unittest discover -s tests
 ```
+
+历史编码器续接测试按台架所在的 UTC+8 时区检查时间戳。Linux 命令中的 TZ 仅对该次测试生效。
 
 ### 检查本机服务是否能应答
 
