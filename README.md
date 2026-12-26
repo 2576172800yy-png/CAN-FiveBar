@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="assets/videos/成品-首轮绘图.mp4"><strong>实机绘图 · 33 秒</strong></a>　·　<a href="assets/videos/成品-绘图全过程.mp4">完整录像 · 2 分 24 秒</a>　·　<a href="docs/gallery.md">实物图集</a>
+  <a href="https://2576172800yy-png.github.io/CAN-FiveBar/"><strong>在线互动仿真</strong></a> · <a href="assets/videos/成品-首轮绘图.mp4"><strong>实机绘图 · 33 秒</strong></a>　·　<a href="assets/videos/成品-绘图全过程.mp4">完整录像 · 2 分 24 秒</a>　·　<a href="docs/gallery.md">实物图集</a>
 </p>
 
 左图为两倍速实拍，右图为同一轮的纸面笔迹。完整录像 **01:20** 起可见手动选点。

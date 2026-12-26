@@ -10,7 +10,7 @@ Two fixed motors move a pen through four articulated links. The i.MX6ULL host pl
 </p>
 
 <p align="center">
-  <a href="assets/videos/成品-首轮绘图.mp4"><strong>First run · 33 s</strong></a>　·　<a href="assets/videos/成品-绘图全过程.mp4">Full demo · 2 min 24 s</a>　·　<a href="docs/gallery.md">Photo tour</a>
+  <a href="https://2576172800yy-png.github.io/CAN-FiveBar/"><strong>Interactive simulator</strong></a> · <a href="assets/videos/成品-首轮绘图.mp4"><strong>First run · 33 s</strong></a>　·　<a href="assets/videos/成品-绘图全过程.mp4">Full demo · 2 min 24 s</a>　·　<a href="docs/gallery.md">Photo tour</a>
 </p>
 
 The clip on the left runs at twice the recorded speed. The still on the right shows the same run. Manual point selection starts around **01:20** in the full recording.

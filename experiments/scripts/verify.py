@@ -96,7 +96,7 @@ def chart(results):
         line(345, y0-13, 345, y0+13, "#304765", 4)
         label(345, y0-45, "目标", 18, anchor="middle")
         label(825, y0-45, "起点", 18, anchor="middle")
-        # ???? SVG ????????????????????????????
+        # 仅在生成 SVG 时统一像素精度，避免不同平台三角函数的末位差异影响标签。
         points = [(round(585+x*160, 2), round(y0+(4-y)*160, 2)) for x, y in pts]
         for a, b in zip(points, points[1:]):
             line(*a, *b, c, 3, "8 6")
