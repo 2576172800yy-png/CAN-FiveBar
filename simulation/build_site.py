@@ -15,6 +15,14 @@ def build(output):
     repo = os.getenv("GITHUB_REPOSITORY", "2576172800yy-png/CAN-FiveBar")
     ref = os.getenv("GITHUB_SHA", "main")
 
+    # 同步仓库首页和实物图集的展示素材。
+    for local in (ROOT / "assets/images").iterdir():
+        if local.suffix.lower() in {".jpg", ".png", ".gif"}:
+            target = output / "assets/images" / local.name
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(local, target)
+    shutil.copyfile(ROOT / "assets/videos/成品-首轮绘图.mp4", output / "first-run.mp4")
+
     def resolve(match):
         path = match[2]
         if path.startswith("#"):

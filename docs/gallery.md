@@ -1,6 +1,6 @@
 # 从电机轴到笔尖
 
-[首轮实拍](../assets/videos/成品-首轮绘图.mp4) · [完整时长录像](../assets/videos/成品-绘图全过程.mp4) · [返回首页](../README.md)
+[笔尖动图](../assets/images/preview.gif) · [原版 GIF](../assets/images/成品-笔尖运动.gif) · [首轮实拍](../assets/videos/成品-首轮绘图.mp4) · [完整时长录像](../assets/videos/成品-绘图全过程.mp4) · [返回首页](../README.md)
 
 ## 从上面看，哪五根杆？
 
