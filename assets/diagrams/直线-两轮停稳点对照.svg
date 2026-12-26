@@ -46,17 +46,17 @@
 <path d="M226.73 325.49 L123.59 336.33" stroke="#b54424" stroke-width="3" stroke-dasharray="8 6"/>
 <circle cx="825.00" cy="260.00" r="7" fill="#b54424" stroke="white" stroke-width="2"/>
 <circle cx="650.94" cy="269.90" r="7" fill="#b54424" stroke="white" stroke-width="2"/>
-<text x="650.9370236077823" y="300.903768711211" fill="#b54424" font-size="18" text-anchor="middle" font-weight="600">A1</text>
+<text x="650.94" y="300.9" fill="#b54424" font-size="18" text-anchor="middle" font-weight="600">A1</text>
 <circle cx="548.06" cy="253.17" r="7" fill="#b54424" stroke="white" stroke-width="2"/>
-<text x="548.062130967164" y="237.1670801110073" fill="#b54424" font-size="18" text-anchor="middle" font-weight="600">B1</text>
+<text x="548.06" y="237.17" fill="#b54424" font-size="18" text-anchor="middle" font-weight="600">B1</text>
 <circle cx="418.87" cy="287.51" r="7" fill="#b54424" stroke="white" stroke-width="2"/>
-<text x="418.87149613177655" y="318.51375989229444" fill="#b54424" font-size="18" text-anchor="middle" font-weight="600">A2</text>
+<text x="418.87" y="318.51" fill="#b54424" font-size="18" text-anchor="middle" font-weight="600">A2</text>
 <circle cx="305.25" cy="288.59" r="7" fill="#b54424" stroke="white" stroke-width="2"/>
-<text x="305.2523946802706" y="272.5863109910111" fill="#b54424" font-size="18" text-anchor="middle" font-weight="600">B2</text>
+<text x="305.25" y="272.59" fill="#b54424" font-size="18" text-anchor="middle" font-weight="600">B2</text>
 <circle cx="226.73" cy="325.49" r="7" fill="#b54424" stroke="white" stroke-width="2"/>
-<text x="226.72787901435197" y="356.49095227745977" fill="#b54424" font-size="18" text-anchor="middle" font-weight="600">A3</text>
+<text x="226.73" y="356.49" fill="#b54424" font-size="18" text-anchor="middle" font-weight="600">A3</text>
 <circle cx="123.59" cy="336.33" r="9" fill="#b54424" stroke="white" stroke-width="2"/>
-<text x="123.58924786583822" y="320.3261584125544" fill="#b54424" font-size="18" text-anchor="middle" font-weight="600">B3</text>
+<text x="123.59" y="320.33" fill="#b54424" font-size="18" text-anchor="middle" font-weight="600">B3</text>
 <text x="42" y="445" fill="#00776e" font-size="25" text-anchor="start" font-weight="700">02   分轴标定后</text>
 <text x="911" y="445" fill="#00776e" font-size="22" text-anchor="end" font-weight="600">弦长 2.9189 cm     最大横向偏离 1.26 mm</text>
 <path d="M105.00 470.00 L105.00 630.00" stroke="#dce5ed" stroke-width="1" stroke-dasharray="none"/>
@@ -99,17 +99,17 @@
 <path d="M448.65 548.63 L358.00 546.15" stroke="#00776e" stroke-width="3" stroke-dasharray="8 6"/>
 <circle cx="825.00" cy="550.00" r="7" fill="#00776e" stroke="white" stroke-width="2"/>
 <circle cx="734.78" cy="551.73" r="7" fill="#00776e" stroke="white" stroke-width="2"/>
-<text x="734.7775939905814" y="582.7344127609723" fill="#00776e" font-size="18" text-anchor="middle" font-weight="600">A1</text>
+<text x="734.78" y="582.73" fill="#00776e" font-size="18" text-anchor="middle" font-weight="600">A1</text>
 <circle cx="664.19" cy="533.15" r="7" fill="#00776e" stroke="white" stroke-width="2"/>
-<text x="664.1885938552048" y="517.1498454308085" fill="#00776e" font-size="18" text-anchor="middle" font-weight="600">B1</text>
+<text x="664.19" y="517.15" fill="#00776e" font-size="18" text-anchor="middle" font-weight="600">B1</text>
 <circle cx="601.15" cy="541.37" r="7" fill="#00776e" stroke="white" stroke-width="2"/>
-<text x="601.1450060243202" y="572.3673827888667" fill="#00776e" font-size="18" text-anchor="middle" font-weight="600">A2</text>
+<text x="601.15" y="572.37" fill="#00776e" font-size="18" text-anchor="middle" font-weight="600">A2</text>
 <circle cx="524.17" cy="529.88" r="7" fill="#00776e" stroke="white" stroke-width="2"/>
-<text x="524.174651098935" y="513.8784008610814" fill="#00776e" font-size="18" text-anchor="middle" font-weight="600">B2</text>
+<text x="524.17" y="513.88" fill="#00776e" font-size="18" text-anchor="middle" font-weight="600">B2</text>
 <circle cx="448.65" cy="548.63" r="7" fill="#00776e" stroke="white" stroke-width="2"/>
-<text x="448.6544711150601" y="579.6273056454465" fill="#00776e" font-size="18" text-anchor="middle" font-weight="600">A3</text>
+<text x="448.65" y="579.63" fill="#00776e" font-size="18" text-anchor="middle" font-weight="600">A3</text>
 <circle cx="358.00" cy="546.15" r="9" fill="#00776e" stroke="white" stroke-width="2"/>
-<text x="357.9969951842512" y="577.149791494104" fill="#00776e" font-size="18" text-anchor="middle" font-weight="600">B3</text>
+<text x="358.0" y="577.15" fill="#00776e" font-size="18" text-anchor="middle" font-weight="600">B3</text>
 <path d="M42.00 706.00 L90.00 706.00" stroke="#304765" stroke-width="4" stroke-dasharray="none"/>
 <text x="105" y="713" fill="#23364d" font-size="20" text-anchor="start" font-weight="400">目标线段</text>
 <path d="M240.00 706.00 L295.00 706.00" stroke="#00776e" stroke-width="3" stroke-dasharray="8 6"/>

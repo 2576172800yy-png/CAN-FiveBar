@@ -96,14 +96,15 @@ def chart(results):
         line(345, y0-13, 345, y0+13, "#304765", 4)
         label(345, y0-45, "目标", 18, anchor="middle")
         label(825, y0-45, "起点", 18, anchor="middle")
-        points = [(585+x*160, y0+(4-y)*160) for x, y in pts]
+        # ???? SVG ????????????????????????????
+        points = [(round(585+x*160, 2), round(y0+(4-y)*160, 2)) for x, y in pts]
         for a, b in zip(points, points[1:]):
             line(*a, *b, c, 3, "8 6")
         for j, (x, y) in enumerate(points):
             r = 9 if j == 6 else 7
             svg.append(f'<circle cx="{x:.2f}" cy="{y:.2f}" r="{r}" fill="{c}" stroke="white" stroke-width="2"/>')
             if j:
-                label(x, y + (-16 if j in [2, 4] or (j == 6 and i == 0) else 31), "A1 B1 A2 B2 A3 B3".split()[j-1],
+                label(x, round(y + (-16 if j in [2, 4] or (j == 6 and i == 0) else 31), 2), "A1 B1 A2 B2 A3 B3".split()[j-1],
                       18, c, "middle", 600)
     line(42, 706, 90, 706, "#304765", 4)
     label(105, 713, "目标线段", 20)
