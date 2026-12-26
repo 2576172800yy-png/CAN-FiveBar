@@ -20,7 +20,7 @@ class Links(HTMLParser):
         self.targets.extend(v for k, v in attrs if k in ("href", "src", "poster"))
 
 
-def references(file, base):
+def references(file, base, published=None):
     text = file.read_text("utf-8")
     parser = Links()
     parser.feed(text)
@@ -28,6 +28,12 @@ def references(file, base):
         parser.targets.extend(re.findall(r"\]\(([^)]+)\)", text))
     result = []
     for url in parser.targets:
+        prefix = "https://2576172800yy-png.github.io/CAN-FiveBar/"
+        if published is not None and url.startswith(prefix):
+            resource = unquote(url[len(prefix):].split("#")[0]) or "index.html"
+            target = (published / resource).resolve()
+            if not target.is_relative_to(published) or not target.is_file():
+                sys.exit(f"站点缺少资源 {file.name} → {url}")
         if url.startswith(("https://", "#")):
             continue
         path = (file.parent / unquote(url.split("#")[0])).resolve()
@@ -64,6 +70,8 @@ def main():
         site = Path(tmp).resolve() / "site"
         build(site)
         references(site / "index.html", site)
+        for file in docs:
+            references(file, ROOT, site)
     print(f"{len(targets)} 处相对引用，{len(rows)} 个模拟点，站点打包通过")
 
 

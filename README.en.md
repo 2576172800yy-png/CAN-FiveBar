@@ -5,15 +5,15 @@
 Two fixed motors move a pen through four articulated links. The i.MX6ULL host plans a path from touchscreen input and sends joint targets to an STM32F407 over CAN. Encoder feedback lets the host reconstruct the pen’s motion.
 
 <p align="center">
-  <a href="assets/videos/成品-首轮绘图.mp4"><img src="assets/images/成品-笔尖运动.gif" width="47%" alt="Two motors drive the linkage to draw a triangle"></a>
-  <img src="assets/images/成品-首轮落笔.jpg" width="41%" alt="Pen strokes from the same run">
+  <a href="https://2576172800yy-png.github.io/CAN-FiveBar/first-run.mp4"><img src="https://2576172800yy-png.github.io/CAN-FiveBar/assets/images/preview.gif" width="47%" alt="Two motors drive the linkage to draw a triangle"></a>
+  <img src="https://2576172800yy-png.github.io/CAN-FiveBar/assets/images/成品-首轮落笔.jpg" width="41%" alt="Pen strokes from the same run">
 </p>
 
 <p align="center">
   <a href="https://2576172800yy-png.github.io/CAN-FiveBar/"><strong>Interactive simulator</strong></a> · <a href="assets/videos/成品-首轮绘图.mp4"><strong>First run · 33 s</strong></a>　·　<a href="assets/videos/成品-绘图全过程.mp4">Full demo · 2 min 24 s</a>　·　<a href="docs/gallery.md">Photo tour</a>
 </p>
 
-The clip on the left runs at twice the recorded speed. The still on the right shows the same run. Manual point selection starts around **01:20** in the full recording.
+If the GIF does not load, [play the 33-second video](https://2576172800yy-png.github.io/CAN-FiveBar/first-run.mp4). The clip on the left runs at twice the recorded speed. The still on the right shows the same run. Manual point selection starts around **01:20** in the full recording.
 
 **Chongqing Technology and Business University · School of Artificial Intelligence**  
 Measurement and Control Technology and Instrumentation · Class 2, 2023 cohort · Embedded System Design and Applications
@@ -37,11 +37,11 @@ The [touchscreen](docs/interface.md) overlays a dashed target path and a green t
 
 ## Mechanism and electronics
 
-![Touchscreen, dual motors, linkage and control board](assets/images/成品-触屏与双轴-整机斜视.jpg)
+[![Touchscreen, dual motors, linkage and control board](https://2576172800yy-png.github.io/CAN-FiveBar/assets/images/成品-触屏与双轴-整机斜视.jpg)](assets/images/成品-触屏与双轴-整机斜视.jpg)
 
 | Mechanical assembly | Controller wiring |
 | --- | --- |
-| ![Pen height and layered base](assets/images/成品-分层底座-笔尖高度.jpg) | ![Power supply, ribbon cables and CAN terminal](assets/images/联调-控制板-供电与排线.jpg) |
+| [![Pen height and layered base](https://2576172800yy-png.github.io/CAN-FiveBar/assets/images/成品-分层底座-笔尖高度.jpg)](assets/images/成品-分层底座-笔尖高度.jpg) | [![Power supply, ribbon cables and CAN terminal](https://2576172800yy-png.github.io/CAN-FiveBar/assets/images/联调-控制板-供电与排线.jpg)](assets/images/联调-控制板-供电与排线.jpg) |
 | Each short link attaches to a motor shaft. The long links meet at the pen. The fixed base is the fifth link. | A TJA1050 handles CAN signaling. A TB6612FNG drives two GA25-370 geared motors. |
 
 The model uses **100 mm** between motor shafts, **40 mm** driven links and **70 mm** passive links. TIM2 and TIM4 count the two encoder inputs at **3,432 counts per revolution**. Axis A uses hardware PWM on PA8 and axis B uses software PWM on PE9.

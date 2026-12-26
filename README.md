@@ -5,15 +5,15 @@
 两台固定在底座上的电机，通过四根活动连杆带动画笔。我们在触屏上选点，由 i.MX6ULL 规划笔尖路径，经 CAN 把两轴目标送到 STM32F407，再用编码器反馈重建运动轨迹。
 
 <p align="center">
-  <a href="assets/videos/成品-首轮绘图.mp4"><img src="assets/images/成品-笔尖运动.gif" width="47%" alt="双电机驱动五杆机构在纸上画出三角形"></a>
-  <img src="assets/images/成品-首轮落笔.jpg" width="41%" alt="同一轮实机绘图的纸面结果">
+  <a href="https://2576172800yy-png.github.io/CAN-FiveBar/first-run.mp4"><img src="https://2576172800yy-png.github.io/CAN-FiveBar/assets/images/preview.gif" width="47%" alt="双电机驱动五杆机构在纸上画出三角形"></a>
+  <img src="https://2576172800yy-png.github.io/CAN-FiveBar/assets/images/成品-首轮落笔.jpg" width="41%" alt="同一轮实机绘图的纸面结果">
 </p>
 
 <p align="center">
   <a href="https://2576172800yy-png.github.io/CAN-FiveBar/"><strong>在线互动仿真</strong></a> · <a href="assets/videos/成品-首轮绘图.mp4"><strong>实机绘图 · 33 秒</strong></a>　·　<a href="assets/videos/成品-绘图全过程.mp4">完整录像 · 2 分 24 秒</a>　·　<a href="docs/gallery.md">实物图集</a>
 </p>
 
-左图为两倍速实拍，右图为同一轮的纸面笔迹。完整录像 **01:20** 起可见手动选点。
+动图未加载时，可[直接播放 33 秒实拍](https://2576172800yy-png.github.io/CAN-FiveBar/first-run.mp4)。左图为两倍速实拍，右图为同一轮的纸面笔迹。完整录像 **01:20** 起可见手动选点。
 
 **重庆工商大学 · 人工智能学院**  
 测控技术与仪器 · 2023 级测控二班 · 《嵌入式系统设计与应用》课程设计
@@ -37,11 +37,11 @@
 
 ## 机构与控制板
 
-![触屏、两台电机、五杆机构及控制板](assets/images/成品-触屏与双轴-整机斜视.jpg)
+[![触屏、两台电机、五杆机构及控制板](https://2576172800yy-png.github.io/CAN-FiveBar/assets/images/成品-触屏与双轴-整机斜视.jpg)](assets/images/成品-触屏与双轴-整机斜视.jpg)
 
 | 机械装配 | 控制板接线 |
 | --- | --- |
-| ![笔尖、纸面与分层底座](assets/images/成品-分层底座-笔尖高度.jpg) | ![控制板供电、排线与 CAN 端子](assets/images/联调-控制板-供电与排线.jpg) |
+| [![笔尖、纸面与分层底座](https://2576172800yy-png.github.io/CAN-FiveBar/assets/images/成品-分层底座-笔尖高度.jpg)](assets/images/成品-分层底座-笔尖高度.jpg) | [![控制板供电、排线与 CAN 端子](https://2576172800yy-png.github.io/CAN-FiveBar/assets/images/联调-控制板-供电与排线.jpg)](assets/images/联调-控制板-供电与排线.jpg) |
 | 两根短杆连接电机输出轴。两根长杆在笔尖处相交，固定底座构成第五杆。 | TJA1050 收发 CAN 报文，TB6612FNG 驱动两台 GA25-370 减速电机。 |
 
 模型中两固定轴相距 **100 mm**，主动杆长 **40 mm**，从动杆长 **70 mm**。两路编码器分别接入 TIM2 和 TIM4，每圈按 **3432 个计数**换算。A 轴使用 PA8 硬件 PWM，B 轴使用 PE9 软件 PWM。
