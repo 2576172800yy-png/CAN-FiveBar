@@ -1,0 +1,28 @@
+# b28-c01 tip back-calculation (path_plan.py model; NOT measured on the real arm)
+# base 8.0 cm, l1 4.0 cm, l2 7.0 cm, 3432 counts/rev, zero = start pose angle
+# start counts A=-642 B=-338 (relative 0/0); ideal line y=4.0 cm, x +1.5 -> -1.5
+# state            counts_a counts_b  joint_a_deg joint_b_deg     x_cm     y_cm  dev_mm  reach_h2
+start                  0        0    -39.8771   -131.4433   1.5000   4.0000    0.00    47.650
+A1 stop              -28        0    -42.8141   -131.4433   0.9361   3.9892    0.11    47.518
+B1 stop              -28      -28    -42.8141   -134.3803   0.4949   4.1053    1.05    47.709
+A2 stop              -49      -28    -45.0169   -134.3803   0.1009   4.0540    0.54    47.590
+B2 stop              -49      -54    -45.0169   -137.1076  -0.3802   4.1258    1.26    47.741
+A3 stop              -78      -54    -48.0589   -137.1076  -0.8522   4.0086    0.09    47.549
+B3 stop/final        -78      -82    -48.0589   -140.0447  -1.4188   4.0241    0.24    47.681
+
+observed max deviation from ideal line: 1.26 mm
+observed tip chord start->final: 2.9189 cm = 97.3% of the 3.0 cm line
+final counts relative to start: A -78, B -82 (plan needs A -83, B -83)
+
+# planned step points (same FK model, reference only)
+# state            counts_a counts_b     x_cm     y_cm  dev_mm
+plan start             0        0    1.5000   4.0000    0.00
+plan A1              -28        0    0.9361   3.9892    0.11
+plan B1              -28      -28    0.4949   4.1053    1.05
+plan A2              -56      -28   -0.0216   4.0333    0.33
+plan B2              -56      -56   -0.5411   4.1028    1.03
+plan A3              -83      -56   -0.9638   3.9894    0.11
+plan B3              -83      -83   -1.5088   3.9986    0.01
+planned tip chord start->final: 3.0088 cm (100.3% of 3.0 cm)
+planned max deviation from ideal line: 1.05 mm
+observed/planned chord ratio: 0.970

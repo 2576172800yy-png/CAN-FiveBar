@@ -1,0 +1,8 @@
+[
+  {"seq": 1, "label": "M1A", "counts_before": [-544, -291], "counts_after": [-612, -291], "plan_abs": -610, "delta": -59, "gate_ok": true},
+  {"seq": 2, "label": "M2A", "counts_before": [-612, -291], "counts_after": [-729, -291], "plan_abs": -742, "delta": -103, "gate_ok": true},
+  {"seq": 3, "label": "M1B", "counts_before": [-729, -291], "counts_after": [-729, -233], "plan_abs": -235, "delta": 75, "gate_ok": true},
+  {"seq": 4, "label": "M2B", "counts_before": [-729, -233], "counts_after": [-729, -116], "plan_abs": -123, "delta": 133, "gate_ok": true},
+  {"seq": 5, "label": "E1F1A", "counts_before": [-729, -116], "counts_after": [-630, -116], "plan_abs": -624, "delta": 87, "gate_ok": true},
+  {"seq": 6, "label": "E1F1B", "counts_before": [-630, -116], "plan_abs": -331, "delta": -246, "gate_ok": false, "aborted": "gate_failed"}
+]

@@ -1,0 +1,6 @@
+base={'version': 1, 'counts_b': -1697, 'counts_a': -98, 'set_at': '2021-07-26T22:36:36+00:00', 'angle_a': 120.0, 'angle_b': 60.0}
+start_tip=(-0.0380,6.9033)
+line legs=3 max_raw=384 span=140 tip=(-3.0407,6.9027)
+rect legs=12 max_raw=465 span=140 tip=(-0.0380,6.9033)
+rect_end_deg=(121.6783,59.2657)
+CHECK_DONE

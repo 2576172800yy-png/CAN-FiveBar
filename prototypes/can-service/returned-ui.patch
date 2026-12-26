@@ -1,0 +1,303 @@
+--- a/qt-ui/mainwindow.cpp
++++ b/qt-ui/mainwindow.cpp
+@@ -31,6 +31,8 @@
+ #include <QLabel>
+ #include <QLayout>
+ #include <QLineEdit>
++#include <QMenu>
++#include <QAction>
+ #include <QPainter>
+ #include <QPaintEvent>
+ #include <QPushButton>
+@@ -379,6 +381,7 @@
+     {"emergencyButton", 3, 20, true},
+     {"shapeExecuteButton", 3, 19, true},
+     {"moveAngleButton", 3, 18, true},
++    {"targetPresetButton", 3, 15, true},
+     {"homeButton", 3, 17, true},
+     {"calibBaseButton", 3, 15, true},
+     {"recalibDefaultButton", 3, 15, true},
+@@ -475,6 +478,10 @@
+         "color:#2D6AA8;font-size:18px;font-weight:700;}"
+         "QPushButton#moveAngleButton:disabled{background:#F1EEE8;border:1px solid #E2D8C7;"
+         "color:#7f8994;}"
++        "QPushButton#targetPresetButton{background:#F3F7F5;border:1px solid #B7CFC9;"
++        "color:#107A6E;font-size:15px;font-weight:700;}"
++        "QPushButton#targetPresetButton:disabled{background:#F1EEE8;border:1px solid #E2D8C7;"
++        "color:#7f8994;}"
+         "QPushButton#homeButton{background:#FBF4E4;border:1px solid #E2CE9A;"
+         "color:#A8741A;font-size:17px;font-weight:700;}"
+         "QPushButton#homeButton:disabled{background:#F1EEE8;border:1px solid #E2D8C7;"
+@@ -821,8 +828,9 @@
+     controlLayout->addWidget(m_emergencyButton);
+     /* 两側卡同宽 208（左卡被 2×96+8 的点动网格锁死在这个宽度），中卡吃满余量：
+      * 1024 - 2×10(边距) - 2×8(卡距) - 2×208 = 572 → 画布 566×462。 */
+-    controlCard->setMaximumWidth(208);
+-    body->addWidget(controlCard, 208);
++    /* 控制卡改为姿态画布上的底部浮动工具条。画布不再被固定侧栏切成窄列，
++     * 控件仍保留原 objectName 与信号路径，方便既有离屏回归继续覆盖。 */
++    controlCard->setMaximumWidth(QWIDGETSIZE_MAX);
+ 
+     /* ---------- 中卡：实时姿态（画布 + 画布内浮层） ---------- */
+     QWidget *posePanel = new QWidget;
+@@ -964,7 +972,6 @@
+     m_stateHintLabel->setWordWrap(true);
+     m_stateHintLabel->setTextInteractionFlags(Qt::NoTextInteraction);
+     setLabelStyle(m_stateHintLabel, QStringLiteral("font-size:12px;color:#8A6A2F;"));
+-    body->addWidget(posePanel, 576);
+ 
+     /* ---------- 右卡：任务全流程 ---------- */
+     QWidget *taskCard = new QWidget;
+@@ -1036,8 +1043,16 @@
+     taskLayout->addLayout(angleRow);
+     m_moveAngleButton = new QPushButton(QStringLiteral("到位"));
+     m_moveAngleButton->setObjectName(QStringLiteral("moveAngleButton"));
++    m_moveAngleButton->setText(QStringLiteral("移动到目标"));
+     m_moveAngleButton->setMinimumHeight(48);
+     taskLayout->addWidget(m_moveAngleButton);
++
++    /* 常用目标只作为角度目标的快捷填充，最终仍由同一条 move_angle 请求发送。
++     * 这样用户可以点一下按钮控制末端到预设姿态，同时保留 A/B 微调入口。 */
++    m_targetPresetButton = new QPushButton(QStringLiteral("目标与设置 ▾"), taskCard);
++    m_targetPresetButton->setObjectName(QStringLiteral("targetPresetButton"));
++    m_targetPresetButton->setMinimumHeight(48);
++    taskLayout->addWidget(m_targetPresetButton);
+ 
+     m_homeButton = new QPushButton(QStringLiteral("恢复默认姿态"));
+     m_homeButton->setObjectName(QStringLiteral("homeButton"));
+@@ -1053,8 +1068,33 @@
+     m_recalibButton->setObjectName(QStringLiteral("recalibDefaultButton"));
+     m_recalibButton->setMinimumHeight(48);
+     taskLayout->addWidget(m_recalibButton);
+-    taskCard->setMaximumWidth(208);
+-    body->addWidget(taskCard, 208);
++
++    /* 运行时只保留必要的动作按钮，状态细节改由画布上的 A/B 读数和状态栏承担。 */
++    m_defaultPoseLabel->setVisible(false);
++    m_calibBaseLabel->setVisible(false);
++    for (QLabel *label : controlCard->findChildren<QLabel *>()) {
++        if (label->objectName() == QStringLiteral("systemKey")
++            || label->objectName() == QStringLiteral("connectionValue")
++            || label->objectName() == QStringLiteral("stateValue")
++            || label->objectName() == QStringLiteral("modeValue"))
++            label->setVisible(false);
++    }
++    for (QWidget *header : controlCard->findChildren<QWidget *>(QStringLiteral("sectionHeader"))) {
++        const QList<QLabel *> labels = header->findChildren<QLabel *>();
++        if (!labels.isEmpty() && labels.first()->text() == QStringLiteral("系统"))
++            header->setVisible(false);
++    }
++    taskCard->setMaximumWidth(QWIDGETSIZE_MAX);
++
++    /* 两张操作卡与姿态画布同级但覆盖在其底部，主视觉区因此横向占满工作区。
++     * 卡片在 layoutPoseOverlays() 中定位，窗口缩放时仍保持安全边距。 */
++    body->addWidget(posePanel, 1);
++    body->removeWidget(controlCard);
++    body->removeWidget(taskCard);
++    controlCard->setParent(posePanel);
++    taskCard->setParent(posePanel);
++    controlCard->show();
++    taskCard->show();
+ 
+     /* EtherCAT 单轴三指标（位置显示/实际速度/驱动错误）在 CAN 构建里没有数据来源，
+      * v3 版式也不再给它版面：控件继续存在（updateFeedback 仍会写它们，测试也按
+@@ -1323,12 +1363,62 @@
+         if (m_shapeExecuteButton) m_shapeExecuteButton->setEnabled(false);
+         if (m_moveAngleButton) m_moveAngleButton->setEnabled(false);
+         if (m_homeButton) m_homeButton->setEnabled(false);
++        if (m_targetPresetButton) m_targetPresetButton->setEnabled(false);
+         if (m_calibBaseButton) m_calibBaseButton->setEnabled(false);
+         if (m_recalibButton) m_recalibButton->setEnabled(false);
+     }
+     connect(m_shapeExecuteButton, &QPushButton::clicked, this, &MainWindow::executeShapePath);
+     connect(m_moveAngleButton, &QPushButton::clicked, this, &MainWindow::moveToAngle);
+     connect(m_homeButton, &QPushButton::clicked, this, &MainWindow::moveToDefaultPose);
++    QMenu *targetMenu = new QMenu(m_targetPresetButton);
++    targetMenu->setObjectName(QStringLiteral("targetPresetMenu"));
++    auto addTargetPreset = [this, targetMenu](const QString &label, double angleA, double angleB) {
++        QAction *action = targetMenu->addAction(label);
++        connect(action, &QAction::triggered, this, [this, angleA, angleB]() {
++            if (m_angleASpin) m_angleASpin->setValue(angleA);
++            if (m_angleBSpin) m_angleBSpin->setValue(angleB);
++            moveToAngle();
++        });
++    };
++    /* 120°/60° 是现有默认姿态重标定协议使用的已知姿态；另外两项仍走
++     * 同一 move_angle 入口，便于在离屏和板上按当前机械标定微调。 */
++    addTargetPreset(QStringLiteral("工作位 120° / 60°"), 120.0, 60.0);
++    addTargetPreset(QStringLiteral("左侧位 105° / 45°"), 105.0, 45.0);
++    addTargetPreset(QStringLiteral("右侧位 135° / 75°"), 135.0, 75.0);
++    targetMenu->addSeparator();
++    QAction *lineAction = targetMenu->addAction(QStringLiteral("示例直线"));
++    connect(lineAction, &QAction::triggered, this, [this]() {
++        if (m_shapeCombo) m_shapeCombo->setCurrentIndex(0);
++        if (m_shapeExecuteButton) m_shapeExecuteButton->click();
++    });
++    QAction *rectAction = targetMenu->addAction(QStringLiteral("示例矩形"));
++    connect(rectAction, &QAction::triggered, this, [this]() {
++        if (m_shapeCombo) m_shapeCombo->setCurrentIndex(1);
++        if (m_shapeExecuteButton) m_shapeExecuteButton->click();
++    });
++    targetMenu->addSeparator();
++    QAction *baseAction = targetMenu->addAction(QStringLiteral("当前姿态设为基准"));
++    connect(baseAction, &QAction::triggered, this, [this]() {
++        if (m_calibBaseButton) m_calibBaseButton->click();
++    });
++    QAction *rebaseAction = targetMenu->addAction(QStringLiteral("默认姿态重标定"));
++    connect(rebaseAction, &QAction::triggered, this, [this]() {
++        if (m_recalibButton) m_recalibButton->click();
++    });
++    m_targetPresetButton->setMenu(targetMenu);
++
++    /* 示例轨迹与基准设置属于低频动作，收进「目标与设置」下拉，给姿态画布
++     * 留出连续视野；原控件仍保留并由菜单触发，协议与回归入口不变。 */
++    m_shapeCombo->setVisible(false);
++    m_shapeExecuteButton->setVisible(false);
++    m_shapeResultLabel->setVisible(false);
++    m_calibBaseButton->setVisible(false);
++    m_recalibButton->setVisible(false);
++    for (QWidget *header : taskCard->findChildren<QWidget *>(QStringLiteral("sectionHeader"))) {
++        const QList<QLabel *> labels = header->findChildren<QLabel *>();
++        if (!labels.isEmpty() && labels.first()->text() == QStringLiteral("示例轨迹"))
++            header->setVisible(false);
++    }
+     /* b31-c01：两段式确认（5 s 内再点一次）与应答看门狗（3 s）。不用 QMessageBox：
+      * 板端是 linuxfb 全屏无窗口管理器，模态弹窗在小屏上容易变成死角。 */
+     m_calibConfirmTimer = new QTimer(this);
+@@ -1885,7 +1975,7 @@
+ void MainWindow::setTaskButtonsEnabled(bool enable)
+ {
+     for (QPushButton *button : {m_shapeExecuteButton, m_moveAngleButton, m_homeButton,
+-                                m_calibBaseButton, m_recalibButton})
++                                m_calibBaseButton, m_recalibButton, m_targetPresetButton})
+         if (button && button->isEnabled() != enable) button->setEnabled(enable);
+     if (m_shapeCombo && m_shapeCombo->isEnabled() != enable) m_shapeCombo->setEnabled(enable);
+     for (QDoubleSpinBox *spin : {m_angleASpin, m_angleBSpin})
+@@ -2406,15 +2496,32 @@
+     m_axisBoxB->setGeometry(margin + tipWidth + 2 * gap + axisWidth, margin,
+                             inner - tipWidth - 2 * gap - axisWidth, boxHeight);
+ 
+-    /* 提示条贴画布底边，高度按折行后的实际需要取（上限 64，两句中文也够）。 */
++    /* 底部浮动工具条：姿态画布保持全宽，动作卡只覆盖底部一小段。 */
++    QWidget *controlCard = findChild<QWidget *>(QStringLiteral("controlCard"));
++    QWidget *taskCard = findChild<QWidget *>(QStringLiteral("taskCard"));
++    const int dockHeight = qBound(188, qMin(246, H / 2), 246);
++    const int controlWidth = qBound(220, W * 26 / 100, 280);
++    const int taskWidth = qBound(250, W * 30 / 100, 320);
++    const int dockTop = H - margin - dockHeight;
++    if (controlCard) {
++        controlCard->setGeometry(margin, dockTop, controlWidth, dockHeight);
++        controlCard->raise();
++    }
++    if (taskCard) {
++        taskCard->setGeometry(W - margin - taskWidth, dockTop, taskWidth, dockHeight);
++        taskCard->raise();
++    }
++
++    /* 提示条位于底部工具条上方，居中显示，避免被两张浮动卡遮挡。 */
+     const int hintHeight = qBound(34, m_stateHintLabel->heightForWidth(inner), 64);
+-    const int hintTop = H - margin - hintHeight;
+-    m_stateHintLabel->setGeometry(margin, hintTop, inner, hintHeight);
++    const int hintTop = dockTop - gap - hintHeight;
++    const int hintWidth = qMin(inner, qMax(360, W * 48 / 100));
++    m_stateHintLabel->setGeometry((W - hintWidth) / 2, hintTop, hintWidth, hintHeight);
+ 
+     /* 两颗「详情」键排在提示条右上方，64×48（高于 §四 的 48×48 下限）。 */
+     const int toggleWidth = 64;
+     const int toggleHeight = 48;
+-    const int toggleTop = hintTop - gap - toggleHeight;
++    const int toggleTop = qMax(margin + boxHeight + gap, hintTop - gap - toggleHeight);
+     m_bDetailToggle->setGeometry(W - margin - toggleWidth, toggleTop, toggleWidth, toggleHeight);
+     m_aDetailToggle->setGeometry(W - margin - 2 * toggleWidth - gap, toggleTop,
+                                  toggleWidth, toggleHeight);
+@@ -2469,7 +2576,7 @@
+         return bar && (widget == bar || isAncestor(bar, widget));
+     };
+ 
+-    /* ---------- 1. 三卡：在窗口内、屏边 ≥10、左右顺序、等高等位、互不重叠 ---------- */
++    /* ---------- 1. 全宽姿态工作区 + 底部浮动操作卡 ---------- */
+     QWidget *controlCard = findChild<QWidget *>(QStringLiteral("controlCard"));
+     QWidget *posePanel = findChild<QWidget *>(QStringLiteral("posePanel"));
+     QWidget *taskCard = findChild<QWidget *>(QStringLiteral("taskCard"));
+@@ -2484,23 +2591,20 @@
+                           << "w=" << pair.second.width() << "h=" << pair.second.height();
+     const int margin = 10;
+     bool cardsOk = controlCard && posePanel && taskCard;
+-    for (const QRect &r : {controlRect, poseRect, taskRect}) {
+-        if (r.isEmpty() || r.x() < margin || r.y() < margin
+-            || r.right() > width() - margin || r.bottom() > height() - margin)
+-            cardsOk = false;
+-    }
+-    if (!controlRect.isEmpty() && !poseRect.isEmpty() && controlRect.right() + 8 > poseRect.left()) cardsOk = false;
+-    if (!poseRect.isEmpty() && !taskRect.isEmpty() && poseRect.right() + 8 > taskRect.left()) cardsOk = false;
+-    if (!controlRect.isEmpty() && !taskRect.isEmpty() && controlRect.intersects(taskRect)) cardsOk = false;
+-    if (!poseRect.isEmpty() && (poseRect.intersects(controlRect) || poseRect.intersects(taskRect))) cardsOk = false;
+-    if (controlRect.top() != poseRect.top() || poseRect.top() != taskRect.top()) cardsOk = false;
+-    if (controlRect.height() != poseRect.height() || poseRect.height() != taskRect.height()) cardsOk = false;
++    if (poseRect.isEmpty() || poseRect.x() < margin || poseRect.y() < margin
++        || poseRect.right() > width() - margin || poseRect.bottom() > height() - margin)
++        cardsOk = false;
++    const bool cardsInside = posePanel && controlCard && taskCard
++                             && controlCard->parentWidget() == posePanel
++                             && taskCard->parentWidget() == posePanel
++                             && poseRect.contains(controlRect)
++                             && poseRect.contains(taskRect);
++    if (!cardsInside || controlRect.intersects(taskRect)) cardsOk = false;
+     report(cardsOk, QStringLiteral("GEOM_CARDS"),
+-           QStringLiteral("期望 三卡等高同位、屏边≥%1 px、卡间净距≥8；实测 卡间距=%2/%3 高=%4/%5/%6")
+-               .arg(margin)
+-               .arg(poseRect.left() - controlRect.right() - 1)
+-               .arg(taskRect.left() - poseRect.right() - 1)
+-               .arg(controlRect.height()).arg(poseRect.height()).arg(taskRect.height()));
++           QStringLiteral("期望 姿态工作区全宽、操作卡浮于底部且不重叠；实测 pose=%1x%2 control=%3x%4 task=%5x%6")
++               .arg(poseRect.width()).arg(poseRect.height())
++               .arg(controlRect.width()).arg(controlRect.height())
++               .arg(taskRect.width()).arg(taskRect.height()));
+ 
+     /* ---------- DBG（临时，交付前删除）---------- */
+     for (const QString &cardName : {QStringLiteral("controlCard"), QStringLiteral("taskCard")}) {
+@@ -2520,16 +2624,17 @@
+         }
+     }
+ 
+-    /* ---------- 2. 姿态画布 ≥562×450 且在中间卡内 ---------- */
++    /* ---------- 2. 姿态画布占主视觉区（宽度至少为窗口的 80%） ---------- */
+     const QRect canvasRect = rectOf(m_poseView);
+     qInfo().noquote() << "GEOM_CANVAS poseView"
+                       << "x=" << canvasRect.x() << "y=" << canvasRect.y()
+                       << "w=" << canvasRect.width() << "h=" << canvasRect.height();
+     const bool canvasOk = m_poseView && m_poseView->isVisible()
+-                          && canvasRect.width() >= 562 && canvasRect.height() >= 450
++                          && canvasRect.width() >= qRound(width() * 0.80)
++                          && canvasRect.height() >= 380
+                           && poseRect.contains(canvasRect);
+     report(canvasOk, QStringLiteral("GEOM_CANVAS_SIZE"),
+-           QStringLiteral("期望 ≥562×450 且在 posePanel 内；实测 %1×%2 inside=%3")
++           QStringLiteral("期望宽度≥窗口80%%、高度≥380且在姿态工作区内；实测 %1×%2 inside=%3")
+                .arg(canvasRect.width()).arg(canvasRect.height())
+                .arg(poseRect.contains(canvasRect) ? 1 : 0));
+ 
+@@ -3006,4 +3111,4 @@
+                       << "WINDOW" << width() << "x" << height();
+     return result;
+ }
+-#endif
+\ No newline at end of file
++#endif
+--- a/qt-ui/mainwindow.h
++++ b/qt-ui/mainwindow.h
+@@ -175,6 +175,7 @@
+     QDoubleSpinBox *m_angleBSpin = nullptr;
+     QPushButton *m_moveAngleButton = nullptr;
+     QPushButton *m_homeButton = nullptr;
++    QPushButton *m_targetPresetButton = nullptr;
+     QLabel *m_defaultPoseLabel = nullptr;
+     bool m_positionActive = false;
+     bool m_activeIsShape = false;
+@@ -248,4 +249,4 @@
+ #endif
+ };
+ 
+-#endif
+\ No newline at end of file
++#endif

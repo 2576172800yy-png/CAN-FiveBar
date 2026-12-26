@@ -1,0 +1,9 @@
+build/
+__pycache__/
+*.py[cod]
+*.pro.user*
+*.elf
+*.o
+.DS_Store
+Thumbs.db
+_site/

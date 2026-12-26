@@ -1,0 +1,14 @@
+[
+  {"axis": "A", "delta": 40, "counts_before": [-289, -117], "counts_after": [-324, -117], "disp": 35},
+  {"axis": "A", "delta": 40, "counts_before": [-324, -117], "counts_after": [-362, -117], "disp": 38},
+  {"axis": "A", "delta": 53, "counts_before": [-362, -117], "counts_after": [-421, -117], "disp": 59},
+  {"axis": "A", "delta": 53, "counts_before": [-421, -117], "counts_after": [-480, -117], "disp": 59},
+  {"axis": "A", "delta": 70, "counts_before": [-480, -117], "counts_after": [-560, -117], "disp": 80},
+  {"axis": "A", "delta": 70, "counts_before": [-560, -117], "counts_after": [-642, -117], "disp": 82},
+  {"axis": "B", "delta": 40, "counts_before": [-642, -117], "counts_after": [-642, -140], "disp": 23},
+  {"axis": "B", "delta": 40, "counts_before": [-642, -140], "counts_after": [-642, -163], "disp": 23},
+  {"axis": "B", "delta": 53, "counts_before": [-642, -163], "counts_after": [-642, -200], "disp": 37},
+  {"axis": "B", "delta": 53, "counts_before": [-642, -200], "counts_after": [-642, -236], "disp": 36},
+  {"axis": "B", "delta": 70, "counts_before": [-642, -236], "counts_after": [-642, -287], "disp": 51},
+  {"axis": "B", "delta": 70, "counts_before": [-642, -287], "counts_after": [-642, -338], "disp": 51}
+]

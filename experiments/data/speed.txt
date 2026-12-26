@@ -1,0 +1,22 @@
+STATUS start counts= -1250 fresh= True hint= None
+STOP_INIT {"id": 2, "payload": {"stopped": true}, "ok": true, "type": "stop"}
+STATUS before_10 counts= -1250 fresh= True hint= None
+HOLD level=10 hold_s=0.6 before=-1250 reply={"id": 4, "payload": {"accepted": true, "max_hold_ms": 1000, "level": 10, "direction": -1, "axis": "B"}, "ok": true, "type": "jog_hold"}
+MARKS level=10 [[0.1, -1275], [0.2, -1321], [0.3, -1349], [0.4, -1376], [0.5, -1403], [0.6, -1430]]
+RELEASE {"id": 11, "payload": {"released": true, "axis": "B"}, "ok": true, "type": "jog_release"}
+STATUS after_10 counts= -1449 fresh= True hint= None
+DELTA level=10 199 total=199
+STATUS before_15 counts= -1449 fresh= True hint= None
+HOLD level=15 hold_s=0.6 before=-1449 reply={"id": 14, "payload": {"accepted": true, "max_hold_ms": 1000, "level": 15, "direction": -1, "axis": "B"}, "ok": true, "type": "jog_hold"}
+MARKS level=15 [[0.1, -1450], [0.2, -1504], [0.3, -1547], [0.4, -1587], [0.5, -1627], [0.6, -1666]]
+RELEASE {"id": 21, "payload": {"released": true, "axis": "B"}, "ok": true, "type": "jog_release"}
+STATUS after_15 counts= -1699 fresh= True hint= None
+DELTA level=15 250 total=449
+STATUS before_25 counts= -1699 fresh= True hint= None
+HOLD level=25 hold_s=0.4 before=-1699 reply={"id": 24, "payload": {"accepted": true, "max_hold_ms": 1000, "level": 25, "direction": -1, "axis": "B"}, "ok": true, "type": "jog_hold"}
+MARKS level=25 [[0.07, -1703], [0.13, -1730], [0.2, -1759], [0.27, -1819], [0.33, -1848], [0.4, -1878]]
+RELEASE {"id": 27, "payload": {"released": true, "axis": "B"}, "ok": true, "type": "jog_release"}
+STATUS after_25 counts= -1948 fresh= True hint= None
+DELTA level=25 249 total=698
+STOP_FINAL {"id": 33, "payload": {"stopped": true}, "ok": true, "type": "stop"}
+STATUS final counts= -1948 fresh= True hint= None

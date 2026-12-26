@@ -1,0 +1,19 @@
+name: Verify
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  reproduce:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Recompute bench results and simulate the linkage
+        run: |
+          python3 experiments/scripts/verify.py
+          python3 simulation/geometry_demo.py
+          python3 simulation/check_assets.py
+      - name: Test the early control service offline
+        working-directory: prototypes/can-service/can-linux
+        run: python3 -B -m unittest discover -s tests

@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="790" viewBox="0 0 960 790">
+<title>两轮 3 cm 直线试验，从右向左，编码器停稳点回算</title>
+<rect width="960" height="790" fill="#f6f9fc"/>
+<g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<text x="42" y="51" fill="#23364d" font-size="32" text-anchor="start" font-weight="700">同一条 3 cm 直线，六次停稳后走到了哪里？</text>
+<text x="42" y="90" fill="#23364d" font-size="20" text-anchor="start" font-weight="400">8 cm 台架   /   坐标单位 cm   /   从右向左运行   /   每格 0.5 cm</text>
+<text x="42" y="155" fill="#b54424" font-size="25" text-anchor="start" font-weight="700">01   第一轮</text>
+<text x="911" y="155" fill="#b54424" font-size="22" text-anchor="end" font-weight="600">弦长 4.4097 cm     最大横向偏离 4.77 mm</text>
+<path d="M105.00 180.00 L105.00 340.00" stroke="#dce5ed" stroke-width="1" stroke-dasharray="none"/>
+<text x="105" y="370" fill="#23364d" font-size="17" text-anchor="middle" font-weight="400">-3</text>
+<path d="M185.00 180.00 L185.00 340.00" stroke="#dce5ed" stroke-width="1" stroke-dasharray="none"/>
+<text x="185" y="370" fill="#23364d" font-size="17" text-anchor="middle" font-weight="400">-2.5</text>
+<path d="M265.00 180.00 L265.00 340.00" stroke="#dce5ed" stroke-width="1" stroke-dasharray="none"/>
+<text x="265" y="370" fill="#23364d" font-size="17" text-anchor="middle" font-weight="400">-2</text>
+<path d="M345.00 180.00 L345.00 340.00" stroke="#dce5ed" stroke-width="1" stroke-dasharray="none"/>
+<text x="345" y="370" fill="#23364d" font-size="17" text-anchor="middle" font-weight="400">-1.5</text>
+<path d="M425.00 180.00 L425.00 340.00" stroke="#dce5ed" stroke-width="1" stroke-dasharray="none"/>
+<text x="425" y="370" fill="#23364d" font-size="17" text-anchor="middle" font-weight="400">-1</text>
+<path d="M505.00 180.00 L505.00 340.00" stroke="#dce5ed" stroke-width="1" stroke-dasharray="none"/>
+<text x="505" y="370" fill="#23364d" font-size="17" text-anchor="middle" font-weight="400">-0.5</text>
+<path d="M585.00 180.00 L585.00 340.00" stroke="#dce5ed" stroke-width="1" stroke-dasharray="none"/>
+<text x="585" y="370" fill="#23364d" font-size="17" text-anchor="middle" font-weight="400">0</text>
+<path d="M665.00 180.00 L665.00 340.00" stroke="#dce5ed" stroke-width="1" stroke-dasharray="none"/>
+<text x="665" y="370" fill="#23364d" font-size="17" text-anchor="middle" font-weight="400">0.5</text>
+<path d="M745.00 180.00 L745.00 340.00" stroke="#dce5ed" stroke-width="1" stroke-dasharray="none"/>
+<text x="745" y="370" fill="#23364d" font-size="17" text-anchor="middle" font-weight="400">1</text>
+<path d="M825.00 180.00 L825.00 340.00" stroke="#dce5ed" stroke-width="1" stroke-dasharray="none"/>
+<text x="825" y="370" fill="#23364d" font-size="17" text-anchor="middle" font-weight="400">1.5</text>
+<path d="M905.00 180.00 L905.00 340.00" stroke="#dce5ed" stroke-width="1" stroke-dasharray="none"/>
+<text x="905" y="370" fill="#23364d" font-size="17" text-anchor="middle" font-weight="400">2</text>
+<path d="M105.00 180.00 L905.00 180.00" stroke="#dce5ed" stroke-width="1" stroke-dasharray="none"/>
+<text x="86" y="186" fill="#23364d" font-size="17" text-anchor="end" font-weight="400">4.5</text>
+<path d="M105.00 260.00 L905.00 260.00" stroke="#dce5ed" stroke-width="1" stroke-dasharray="none"/>
+<text x="86" y="266" fill="#23364d" font-size="17" text-anchor="end" font-weight="400">4.0</text>
+<path d="M105.00 340.00 L905.00 340.00" stroke="#dce5ed" stroke-width="1" stroke-dasharray="none"/>
+<text x="86" y="346" fill="#23364d" font-size="17" text-anchor="end" font-weight="400">3.5</text>
+<path d="M345.00 260.00 L825.00 260.00" stroke="#304765" stroke-width="4" stroke-dasharray="none"/>
+<path d="M345.00 247.00 L345.00 273.00" stroke="#304765" stroke-width="4" stroke-dasharray="none"/>
+<text x="345" y="215" fill="#23364d" font-size="18" text-anchor="middle" font-weight="400">目标</text>
+<text x="825" y="215" fill="#23364d" font-size="18" text-anchor="middle" font-weight="400">起点</text>
+<path d="M825.00 260.00 L650.94 269.90" stroke="#b54424" stroke-width="3" stroke-dasharray="8 6"/>
+<path d="M650.94 269.90 L548.06 253.17" stroke="#b54424" stroke-width="3" stroke-dasharray="8 6"/>
+<path d="M548.06 253.17 L418.87 287.51" stroke="#b54424" stroke-width="3" stroke-dasharray="8 6"/>
+<path d="M418.87 287.51 L305.25 288.59" stroke="#b54424" stroke-width="3" stroke-dasharray="8 6"/>
+<path d="M305.25 288.59 L226.73 325.49" stroke="#b54424" stroke-width="3" stroke-dasharray="8 6"/>
+<path d="M226.73 325.49 L123.59 336.33" stroke="#b54424" stroke-width="3" stroke-dasharray="8 6"/>
+<circle cx="825.00" cy="260.00" r="7" fill="#b54424" stroke="white" stroke-width="2"/>
+<circle cx="650.94" cy="269.90" r="7" fill="#b54424" stroke="white" stroke-width="2"/>
+<text x="650.9370236077823" y="300.903768711211" fill="#b54424" font-size="18" text-anchor="middle" font-weight="600">A1</text>
+<circle cx="548.06" cy="253.17" r="7" fill="#b54424" stroke="white" stroke-width="2"/>
+<text x="548.062130967164" y="237.1670801110073" fill="#b54424" font-size="18" text-anchor="middle" font-weight="600">B1</text>
+<circle cx="418.87" cy="287.51" r="7" fill="#b54424" stroke="white" stroke-width="2"/>
+<text x="418.87149613177655" y="318.51375989229444" fill="#b54424" font-size="18" text-anchor="middle" font-weight="600">A2</text>
+<circle cx="305.25" cy="288.59" r="7" fill="#b54424" stroke="white" stroke-width="2"/>
+<text x="305.2523946802706" y="272.5863109910111" fill="#b54424" font-size="18" text-anchor="middle" font-weight="600">B2</text>
+<circle cx="226.73" cy="325.49" r="7" fill="#b54424" stroke="white" stroke-width="2"/>
+<text x="226.72787901435197" y="356.49095227745977" fill="#b54424" font-size="18" text-anchor="middle" font-weight="600">A3</text>
+<circle cx="123.59" cy="336.33" r="9" fill="#b54424" stroke="white" stroke-width="2"/>
+<text x="123.58924786583822" y="320.3261584125544" fill="#b54424" font-size="18" text-anchor="middle" font-weight="600">B3</text>
+<text x="42" y="445" fill="#00776e" font-size="25" text-anchor="start" font-weight="700">02   分轴标定后</text>
+<text x="911" y="445" fill="#00776e" font-size="22" text-anchor="end" font-weight="600">弦长 2.9189 cm     最大横向偏离 1.26 mm</text>
+<path d="M105.00 470.00 L105.00 630.00" stroke="#dce5ed" stroke-width="1" stroke-dasharray="none"/>
+<text x="105" y="660" fill="#23364d" font-size="17" text-anchor="middle" font-weight="400">-3</text>
+<path d="M185.00 470.00 L185.00 630.00" stroke="#dce5ed" stroke-width="1" stroke-dasharray="none"/>
+<text x="185" y="660" fill="#23364d" font-size="17" text-anchor="middle" font-weight="400">-2.5</text>
+<path d="M265.00 470.00 L265.00 630.00" stroke="#dce5ed" stroke-width="1" stroke-dasharray="none"/>
+<text x="265" y="660" fill="#23364d" font-size="17" text-anchor="middle" font-weight="400">-2</text>
+<path d="M345.00 470.00 L345.00 630.00" stroke="#dce5ed" stroke-width="1" stroke-dasharray="none"/>
+<text x="345" y="660" fill="#23364d" font-size="17" text-anchor="middle" font-weight="400">-1.5</text>
+<path d="M425.00 470.00 L425.00 630.00" stroke="#dce5ed" stroke-width="1" stroke-dasharray="none"/>
+<text x="425" y="660" fill="#23364d" font-size="17" text-anchor="middle" font-weight="400">-1</text>
+<path d="M505.00 470.00 L505.00 630.00" stroke="#dce5ed" stroke-width="1" stroke-dasharray="none"/>
+<text x="505" y="660" fill="#23364d" font-size="17" text-anchor="middle" font-weight="400">-0.5</text>
+<path d="M585.00 470.00 L585.00 630.00" stroke="#dce5ed" stroke-width="1" stroke-dasharray="none"/>
+<text x="585" y="660" fill="#23364d" font-size="17" text-anchor="middle" font-weight="400">0</text>
+<path d="M665.00 470.00 L665.00 630.00" stroke="#dce5ed" stroke-width="1" stroke-dasharray="none"/>
+<text x="665" y="660" fill="#23364d" font-size="17" text-anchor="middle" font-weight="400">0.5</text>
+<path d="M745.00 470.00 L745.00 630.00" stroke="#dce5ed" stroke-width="1" stroke-dasharray="none"/>
+<text x="745" y="660" fill="#23364d" font-size="17" text-anchor="middle" font-weight="400">1</text>
+<path d="M825.00 470.00 L825.00 630.00" stroke="#dce5ed" stroke-width="1" stroke-dasharray="none"/>
+<text x="825" y="660" fill="#23364d" font-size="17" text-anchor="middle" font-weight="400">1.5</text>
+<path d="M905.00 470.00 L905.00 630.00" stroke="#dce5ed" stroke-width="1" stroke-dasharray="none"/>
+<text x="905" y="660" fill="#23364d" font-size="17" text-anchor="middle" font-weight="400">2</text>
+<path d="M105.00 470.00 L905.00 470.00" stroke="#dce5ed" stroke-width="1" stroke-dasharray="none"/>
+<text x="86" y="476" fill="#23364d" font-size="17" text-anchor="end" font-weight="400">4.5</text>
+<path d="M105.00 550.00 L905.00 550.00" stroke="#dce5ed" stroke-width="1" stroke-dasharray="none"/>
+<text x="86" y="556" fill="#23364d" font-size="17" text-anchor="end" font-weight="400">4.0</text>
+<path d="M105.00 630.00 L905.00 630.00" stroke="#dce5ed" stroke-width="1" stroke-dasharray="none"/>
+<text x="86" y="636" fill="#23364d" font-size="17" text-anchor="end" font-weight="400">3.5</text>
+<path d="M345.00 550.00 L825.00 550.00" stroke="#304765" stroke-width="4" stroke-dasharray="none"/>
+<path d="M345.00 537.00 L345.00 563.00" stroke="#304765" stroke-width="4" stroke-dasharray="none"/>
+<text x="345" y="505" fill="#23364d" font-size="18" text-anchor="middle" font-weight="400">目标</text>
+<text x="825" y="505" fill="#23364d" font-size="18" text-anchor="middle" font-weight="400">起点</text>
+<path d="M825.00 550.00 L734.78 551.73" stroke="#00776e" stroke-width="3" stroke-dasharray="8 6"/>
+<path d="M734.78 551.73 L664.19 533.15" stroke="#00776e" stroke-width="3" stroke-dasharray="8 6"/>
+<path d="M664.19 533.15 L601.15 541.37" stroke="#00776e" stroke-width="3" stroke-dasharray="8 6"/>
+<path d="M601.15 541.37 L524.17 529.88" stroke="#00776e" stroke-width="3" stroke-dasharray="8 6"/>
+<path d="M524.17 529.88 L448.65 548.63" stroke="#00776e" stroke-width="3" stroke-dasharray="8 6"/>
+<path d="M448.65 548.63 L358.00 546.15" stroke="#00776e" stroke-width="3" stroke-dasharray="8 6"/>
+<circle cx="825.00" cy="550.00" r="7" fill="#00776e" stroke="white" stroke-width="2"/>
+<circle cx="734.78" cy="551.73" r="7" fill="#00776e" stroke="white" stroke-width="2"/>
+<text x="734.7775939905814" y="582.7344127609723" fill="#00776e" font-size="18" text-anchor="middle" font-weight="600">A1</text>
+<circle cx="664.19" cy="533.15" r="7" fill="#00776e" stroke="white" stroke-width="2"/>
+<text x="664.1885938552048" y="517.1498454308085" fill="#00776e" font-size="18" text-anchor="middle" font-weight="600">B1</text>
+<circle cx="601.15" cy="541.37" r="7" fill="#00776e" stroke="white" stroke-width="2"/>
+<text x="601.1450060243202" y="572.3673827888667" fill="#00776e" font-size="18" text-anchor="middle" font-weight="600">A2</text>
+<circle cx="524.17" cy="529.88" r="7" fill="#00776e" stroke="white" stroke-width="2"/>
+<text x="524.174651098935" y="513.8784008610814" fill="#00776e" font-size="18" text-anchor="middle" font-weight="600">B2</text>
+<circle cx="448.65" cy="548.63" r="7" fill="#00776e" stroke="white" stroke-width="2"/>
+<text x="448.6544711150601" y="579.6273056454465" fill="#00776e" font-size="18" text-anchor="middle" font-weight="600">A3</text>
+<circle cx="358.00" cy="546.15" r="9" fill="#00776e" stroke="white" stroke-width="2"/>
+<text x="357.9969951842512" y="577.149791494104" fill="#00776e" font-size="18" text-anchor="middle" font-weight="600">B3</text>
+<path d="M42.00 706.00 L90.00 706.00" stroke="#304765" stroke-width="4" stroke-dasharray="none"/>
+<text x="105" y="713" fill="#23364d" font-size="20" text-anchor="start" font-weight="400">目标线段</text>
+<path d="M240.00 706.00 L295.00 706.00" stroke="#00776e" stroke-width="3" stroke-dasharray="8 6"/>
+<text x="310" y="713" fill="#23364d" font-size="20" text-anchor="start" font-weight="400">虚线仅示采样顺序，圆点为编码器回算位置</text>
+<text x="42" y="757" fill="#23364d" font-size="20" text-anchor="start" font-weight="400">横向偏离按到 y = 4 的垂距计算。两轮条件不同，数据不代表纸面精度。</text>
+</g></svg>

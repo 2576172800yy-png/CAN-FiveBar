@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 685" width="1040" height="685" role="img" aria-labelledby="title desc">
+<title id="title">从触屏到画笔，再从两路编码器回到触屏</title>
+<desc id="desc">FiveBar 后期控制框图。上排为双向 CAN 通信。下排为驱动与五杆的几何关系。反馈只测量轴，未直接测量笔尖。</desc>
+
+<g font-family="Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-size="19" fill="#193949"><rect width="1040" height="685" rx="20" fill="#f4f7f7"/>
+<text x="36" y="51" font-size="30" font-weight="700">从触屏到画笔</text>
+<text x="1001" y="48" text-anchor="end" fill="#04745e">FiveBar　/　10 cm 轴距</text>
+<g fill="#fff" stroke="#cbdbdd" stroke-width="2">
+  <rect x="36" y="84" width="300" height="158" rx="12"/>
+  <rect x="632" y="84" width="372" height="158" rx="12"/>
+  <rect x="36" y="327" width="464" height="214" rx="12"/>
+</g>
+<text x="60" y="126" font-size="25" font-weight="700">i.MX6ULL · Qt</text>
+<text x="60" y="168">选点 → 逆解 → 轨迹表</text>
+<text x="60" y="209" fill="#04745e">轴计数 → 正解 → 估计轨迹</text>
+<path d="M336 137H632" fill="none" stroke="#23465a" stroke-width="3"/>
+<path d="M632 184H336" fill="none" stroke="#04745e" stroke-width="3"/>
+<g text-anchor="middle">
+  <text x="484" y="120">上传各点，确认后启动</text>
+  <text x="484" y="168" font-size="17">CAN　·　TJA1050</text>
+  <text x="484" y="215" fill="#04745e">应答、计数、状态</text>
+</g>
+<text x="658" y="126" font-size="25" font-weight="700">STM32F407ZE</text>
+<text x="658" y="168">CAN1　PB8 接收 / PB9 发送</text>
+<text x="658" y="209">1 ms 插值，比较目标与反馈</text>
+<path d="M686 242V279H256V327" fill="none" stroke="#23465a" stroke-width="3"/>
+<text x="45" y="286" font-size="17">输出方向和占空比</text>
+<text x="60" y="370" font-size="25" font-weight="700">TB6612FNG　双路驱动</text>
+<text x="60" y="416">A　PA8 硬件 PWM　PB0 / PB1</text>
+<text x="60" y="455">B　PE9 软件 PWM　PG0 / PE7</text>
+<text x="60" y="507" font-size="17">两路共用 PC5 控制 STBY，低电平待机</text>
+<path d="M500 439H624V515H679" fill="none" stroke="#23465a" stroke-width="3"/>
+<text x="562" y="419" text-anchor="middle">两台电机</text>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M699 515H909" stroke="#9aaeb5" stroke-width="5"/>
+  <path d="M699 515L684.41 432.28L804 346.79" stroke="#b64d29" stroke-width="9"/>
+  <path d="M909 515L923.59 432.28L804 346.79" stroke="#087b8d" stroke-width="9"/>
+</g>
+<g fill="white" stroke="#23465a" stroke-width="4">
+  <circle cx="684.41" cy="432.28" r="10"/><circle cx="923.59" cy="432.28" r="10"/>
+  <circle cx="804" cy="346.79" r="10" fill="#f6bb56"/>
+</g>
+<g fill="#23465a"><circle cx="699" cy="515" r="19"/><circle cx="909" cy="515" r="19"/></g>
+<g text-anchor="middle">
+  <text x="699" y="522" fill="white">A</text><text x="909" y="522" fill="white">B</text>
+  <text x="804" y="322">笔尖</text>
+  <text x="804" y="423" font-size="17">从动杆 7 cm</text>
+  <text x="804" y="470" font-size="17">主动杆 4 cm</text>
+  <text x="804" y="506" font-size="17">固定轴距 10 cm</text>
+  <text x="657" y="409">肘</text><text x="950" y="409">肘</text>
+</g>
+<path d="M699 535V576H988V242" fill="none" stroke="#04745e" stroke-width="3"/>
+<path d="M909 535V576" stroke="#04745e" stroke-width="3" fill="none"/>
+<text x="40" y="582" fill="#04745e">编码器回读　A → PA0 / PA1 · TIM2　　B → PD12 / PD13 · TIM4</text>
+<path d="M36 610H1004" stroke="#c3d4d3" stroke-width="2"/>
+<text x="36" y="653" font-size="17">右图按模拟标定角 100°、80° 绘制。电机轴提供反馈，纸面笔迹另行观察。</text>
+<path fill="#23465a" d="M632 137l-16 -7v14z M256 327l-7 -16h14z M679 515l-16 -7v14z"/>
+<path fill="#04745e" d="M336 184l16 -7v14z M988 242l-7 16h14z"/>
+</g></svg>
